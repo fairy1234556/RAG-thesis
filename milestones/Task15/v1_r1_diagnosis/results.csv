@@ -1,0 +1,8 @@
+﻿dataset,method,n,correct,accuracy_pct,source
+dev100,original,100,52,52.0,night
+dev100,v1,100,70,70.0,night
+holdout200,original,200,139,69.5,night
+holdout200,v1,200,149,74.5,night
+dev100,r1,100,66,66,r1_dev100
+test1273,original,1273,861,67.6355,test_summary
+test1273,v1,1273,890,69.9136,test_summary

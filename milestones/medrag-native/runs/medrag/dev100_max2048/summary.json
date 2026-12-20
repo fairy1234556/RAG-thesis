@@ -1,0 +1,10 @@
+{
+  "total": 100,
+  "max_new_tokens": 2048,
+  "correct": 52,
+  "accuracy": 0.52,
+  "parse_failed": 1,
+  "parse_failure_rate": 0.01,
+  "reached_token_limit": 1,
+  "reached_token_limit_rate": 0.01
+}

@@ -37,9 +37,22 @@
 3. **把证据可追溯性与效率做成可验证结果。** 保留证据四元组的字段和片段 ID，逐项核查关键判断是否被原文支持、适用条件是否对得上。缩短上下文用 V1 Top-32 作准确率参照。固定 Top-16 已节省约 47% 输入词元，但 Dev-100 和 Holdout-200 分别降 6 和 4.5 个百分点。若继续试按题选证据，记录覆盖、配对准确率、输入输出词元及含查询、检索、排序和选择开销的端到端延迟。历史答题计时不能直接用于宣称端到端加速。
 4. **更新论文主表和方法定位。** 已有第 1、2 章、第 3 章 3.1–3.6、第 4 章草稿和第 5 章 5.1–5.3。旧提纲将 `fixed_dynamic` 作为拟定主方法，近期实验以 V1 为参照，最终主方法和第二创新点需据冻结结果统一。先完善第 4/5 章结果、配对统计、效率和失败案例，再写第 6 章、摘要与结论。第 1 章表 1.1 的 RGAR 与 Tu 等两行已有复核修订意见，合稿时检查是否已落到正文。索引验收清单、精确权重版本、环境快照和学院当届排版要求仍待归档。
 
-## 换电脑时需要的材料
+## 两台电脑共用的阶段资料
 
-本仓提供交接文档。下表的路径用于定位现有源文件，在另一台电脑上按下表保留目录关系或重定位，再继续分析。逐题运行产物、原始数据、模型和索引需要从已有工作区或 GPU 机器取得。
+首次使用 `git clone https://github.com/fairy1234556/RAG-thesis.git`，已有检出时在仓库内执行 `git pull --ff-only`。当前进度看本页，阶段材料按下表查阅。
+
+| 节点 | 仓库内可查阅的资料 |
+| --- | --- |
+| 基线筛选与复现 | [候选比较](milestones/Baseline筛选/Baseline候选比较与推荐.md)、[筛选记录](milestones/Baseline筛选/Zotero文献筛选记录.csv)、[Dev-100 抽样清单](milestones/medrag-native/data/medqa_dev_manifest.json)、[开发集配置与结果](milestones/medrag-native/runs/medrag/dev100_max2048/)、[正式集配置与结果](milestones/medrag-native/runs/medrag/test1273_max2048/) |
+| Task13 证据标注 | [标注规范](milestones/Task13/annotation_guidelines.md)、[20 题证据汇总](milestones/Task13/task13_results/coverage.md) |
+| Task14 方法设计 | [方法与实验设计](milestones/Task14/MedRAG_任务十四_方法与实验设计.md) |
+| Task15 V1/R1 | [诊断报告](milestones/Task15/v1_r1_diagnosis/研究诊断.md)、[证据预算](milestones/Task15/v1_r1_diagnosis/budget.csv)、[配对结果](milestones/Task15/v1_r1_diagnosis/paired.csv) |
+| Task16 正式对照与错题 | [组别指标](milestones/Task16/metrics.csv)、[配对变化](milestones/Task16/changes.csv)、[正式计数核验](milestones/Task16/checks.json)、[30 题反向归因初审](milestones/Task16/V1_Dev100_反向归因初审.md) |
+| 论文写作 | [六章提纲](milestones/论文写作/PAPER_PLAN.md)、[研究档案](milestones/论文写作/研究档案.md)、[阶段实验调度记录](milestones/论文写作/refine-logs/EXPERIMENT_TRACKER.md) |
+
+## 本机和 GPU 工作区的源文件
+
+下表用于定位继续实验和写作所需的完整源文件。实验脚本、逐题运行产物、全文草稿、原始数据、模型和索引从已有工作区或 GPU 机器取得。
 
 | 位置 | 先打开的文件或目录 |
 | --- | --- |

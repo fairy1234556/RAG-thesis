@@ -1,0 +1,22 @@
+{
+  "dataset": "/root/medrag-native/MIRAGE/benchmark.json#medqa",
+  "dataset_sha256": "6f7f08c64cd2efe02a5d0c247229813c90db345d9dd6e3a451b5d24146d0f8fa",
+  "script_sha256": "baa41a33f1c3ab32c7763972bf27623bdc463fc90d30d89d079329c0a3ef19a9",
+  "official_commits": {
+    "MedRAG": "7599a728a28789fd601728c08d313b1148051f41",
+    "MIRAGE": "392943af99cd94cafd50a0de2e7fca24bbf65494"
+  },
+  "model": "/root/medrag-native/assets/models/Llama-3.1-8B-Instruct",
+  "corpus_dir": "/root/medrag-native/assets/corpus",
+  "index_dir": "/root/medrag-native/assets/corpus/textbooks/index/ncbi/MedCPT-Article-Encoder",
+  "retriever": "MedCPT",
+  "corpus": "Textbooks",
+  "rag": true,
+  "follow_up": false,
+  "HNSW": false,
+  "corpus_cache": false,
+  "seed": 42,
+  "k": 32,
+  "rrf_k": 100,
+  "max_new_tokens": 2048
+}

@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "1791b30d6a2a8f02d454c96a3d1b5792eb9981e583cfc2c42ad304c883771622",
+  "checks": {
+    "night": 4400,
+    "scored": 13738,
+    "predictions": 7638
+  },
+  "official": {
+    "original": 861,
+    "generic_rrf": 878,
+    "structured_rrf": 890,
+    "original_reorder": 848,
+    "fixed_static": 890,
+    "fixed_dynamic": 895
+  },
+  "script_exceptions": []
+}
