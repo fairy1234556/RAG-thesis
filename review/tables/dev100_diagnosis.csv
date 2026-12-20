@@ -1,0 +1,36 @@
+﻿tag,family,n,rescued_any,never_rescued
+入选后证据利用,all,7,7,
+融合与截取,all,5,5,
+查询分解,all,6,6,
+候选池的关系覆盖,all,6,5,dev_0689
+图像条件缺失,all,6,4,dev_0447 dev_0747
+入选后证据利用,static_dynamic,7,3,dev_0163 dev_0541 dev_0865 dev_1022
+融合与截取,static_dynamic,5,0,dev_0333 dev_0334 dev_0476 dev_0940 dev_1232
+查询分解,static_dynamic,6,3,dev_0435 dev_0646 dev_1093
+候选池的关系覆盖,static_dynamic,6,0,dev_0429 dev_0542 dev_0600 dev_0689 dev_0727 dev_0821
+图像条件缺失,static_dynamic,6,1,dev_0283 dev_0447 dev_0747 dev_0946 dev_1195
+入选后证据利用,with_reverse,7,5,dev_0865 dev_1022
+融合与截取,with_reverse,5,1,dev_0333 dev_0476 dev_0940 dev_1232
+查询分解,with_reverse,6,4,dev_0435 dev_0646
+候选池的关系覆盖,with_reverse,6,1,dev_0429 dev_0600 dev_0689 dev_0727 dev_0821
+图像条件缺失,with_reverse,6,1,dev_0283 dev_0447 dev_0747 dev_0946 dev_1195
+入选后证据利用,v1_short,7,5,dev_0163 dev_1022
+融合与截取,v1_short,5,2,dev_0333 dev_0476 dev_0940
+查询分解,v1_short,6,2,dev_0135 dev_0435 dev_0646 dev_1093
+候选池的关系覆盖,v1_short,6,3,dev_0429 dev_0689 dev_0821
+图像条件缺失,v1_short,6,2,dev_0283 dev_0447 dev_0747 dev_0946
+入选后证据利用,omit_query,7,7,
+融合与截取,omit_query,5,3,dev_0476 dev_1232
+查询分解,omit_query,6,4,dev_0135 dev_0646
+候选池的关系覆盖,omit_query,6,3,dev_0689 dev_0727 dev_0821
+图像条件缺失,omit_query,6,1,dev_0283 dev_0447 dev_0747 dev_0946 dev_1195
+入选后证据利用,common_dev_hold,7,7,
+融合与截取,common_dev_hold,5,5,
+查询分解,common_dev_hold,6,5,dev_0135
+候选池的关系覆盖,common_dev_hold,6,5,dev_0689
+图像条件缺失,common_dev_hold,6,4,dev_0447 dev_0747
+入选后证据利用,common_5,7,5,dev_0865 dev_1022
+融合与截取,common_5,5,2,dev_0333 dev_0940 dev_1232
+查询分解,common_5,6,5,dev_0435
+候选池的关系覆盖,common_5,6,3,dev_0689 dev_0727 dev_0821
+图像条件缺失,common_5,6,2,dev_0447 dev_0747 dev_0946 dev_1195

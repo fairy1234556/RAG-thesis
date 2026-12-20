@@ -1,0 +1,15 @@
+﻿dataset,family,alternatives,baseline_correct,n,rescued_any,rescued_once,harmed_any,harmed_once,never_rescued,never_harmed,oracle_correct,oracle_pct,members
+dev100,all,22,70,100,27,3,54,6,3,16,97,97.0,original generic original_reorder fixed_static fixed_dynamic r1 cot v1_16 no_bridge no_target no_original round_robin original_8 generic_8 v1_8 original_16 generic_16 original_4 generic_4 v1_4 v1_reversed original_reversed
+dev100,static_dynamic,2,70,100,7,7,12,9,23,58,77,77.0,fixed_static fixed_dynamic
+dev100,with_reverse,3,70,100,12,9,19,10,18,51,82,82.0,fixed_static fixed_dynamic v1_reversed
+dev100,v1_short,3,70,100,14,8,23,9,16,47,84,84.0,v1_4 v1_8 v1_16
+dev100,omit_query,3,70,100,18,11,17,6,12,53,88,88.0,no_original no_bridge no_target
+dev100,common_dev_hold,18,70,100,26,3,54,10,4,16,96,96.0,original generic cot no_bridge no_target no_original round_robin original_8 generic_8 v1_8 original_16 generic_16 v1_16 original_4 generic_4 v1_4 v1_reversed original_reversed
+dev100,common_5,5,70,100,17,7,34,9,13,36,87,87.0,original generic original_reorder fixed_static fixed_dynamic
+holdout200,all,18,149,200,45,1,92,19,6,57,194,97.0,original generic cot no_bridge no_target no_original round_robin original_8 generic_8 v1_8 original_16 generic_16 v1_16 original_4 generic_4 v1_4 v1_reversed original_reversed
+holdout200,v1_short,3,149,200,27,16,49,25,24,100,176,88.0,v1_4 v1_8 v1_16
+holdout200,omit_query,3,149,200,31,21,42,26,20,107,180,90.0,no_original no_bridge no_target
+holdout200,common_dev_hold,18,149,200,45,1,92,19,6,57,194,97.0,original generic cot no_bridge no_target no_original round_robin original_8 generic_8 v1_8 original_16 generic_16 v1_16 original_4 generic_4 v1_4 v1_reversed original_reversed
+test1273,all,5,890,1273,205,72,269,117,178,621,1095,86.017,original generic original_reorder fixed_static fixed_dynamic
+test1273,static_dynamic,2,890,1273,91,56,93,65,292,797,981,77.062,fixed_static fixed_dynamic
+test1273,common_5,5,890,1273,205,72,269,117,178,621,1095,86.017,original generic original_reorder fixed_static fixed_dynamic

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedRAG · Dev-100 逐题复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#142d43;font:15px/1.6 "Microsoft YaHei",sans-serif}main{max-width:1450px;padding:24px 3%;margin:auto}h1{font-size:26px;margin:6px 0}p{margin:4px 0 12px}header{font-size:12px;letter-spacing:1px;color:#37647d;font-weight:bold}
+.controls,.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:14px 0}input,select,button{padding:7px;border:1px solid #b7c7d4;background:white;color:inherit;border-radius:6px;font:inherit}button{cursor:pointer}button:hover{background:#e7f1f5}
+.view{overflow:auto;max-height:58vh;border:1px solid #d6dfe8;border-radius:10px;background:white}table{font-size:13px;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:4px;text-align:center;border:1px solid white;white-space:nowrap}
+th{position:sticky;top:0;background:#18384f;color:white;z-index:2;vertical-align:bottom}
+th span{writing-mode:vertical-rl;transform:rotate(180deg);font:12px monospace;padding:4px 0}td:first-child,th:first-child{position:sticky;left:0;background:#edf2f5;color:#172d44;font-family:monospace;z-index:1}th:first-child{z-index:3}
+.rescue{background:#086d62;color:white}.harm{background:#bd4b21;color:white}.yes{background:#d6ece6;color:#37665b}.no{background:#e5eaf0;color:#566577}.legend span{padding:1px 8px;border-radius:4px}tr:hover td{border-color:#365b75}.focus{outline:2px solid #255786;outline-offset:-2px}#stats{font-weight:bold;color:#244b64}
+</style>
+<main><header>MEDRAG　/　历史实验　/　P2</header><h1>Dev-100 逐题正误表</h1>
+<p>每行是一道题。以 V1 为参照，深色标出正误发生变化的答案。按翻转次数排序，便于查找多种方法都曾改对或改错的题。</p>
+<div class="controls">
+<label>筛选方法 <select id="method"><option value="">任一对照方法</option></select></label>
+<label>题目类型 <select id="kind"><option value="">全部</option><option value="rescue">错转对</option><option value="harm">对转错</option><option value="yes">持续正确</option><option value="no">持续错误</option></select></label>
+<label>搜索 <input id="query" type="search" placeholder="题号或初审方向" size="16"></label>
+<button id="reset">重置</button></div>
+<div class="legend"><span class="rescue">＋ 改对</span><span class="harm">− 改错</span><span class="yes">✓ 正确</span><span class="no">× 错误</span><strong id="stats" aria-live="polite"></strong></div>
+<div class="view"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<p>“翻转数”始终按全部 22 个对照统计。选择一个方法后，题目类型按该方法与 V1 比较。初审方向只覆盖 V1 的 30 道错题，尚未独立复核。</p>
+<p>数据来自 Dev-100 清单、错题初审和 Task16 变化题号，保留 MIRAGE 默认评分。表中不能识别具体选项、解析失败或证据内容。S1–S4 尚未纳入。</p></main>
+<script>
+const data=__MATRIX__, $=id=>document.getElementById(id);
+const methods=['v1',...Object.keys(data[0]).filter(k=>!['v1','question_id','review_tag'].includes(k))];
+const labels={rescue:'＋',harm:'−',yes:'✓',no:'×'};
+const state=(r,k)=>r[k]===r.v1?(r.v1?'yes':'no'):(r.v1?'harm':'rescue');
+const node=(parent,tag,txt)=>{const e=document.createElement(tag); e.textContent=txt;parent.append(e);return e};
+for (const k of methods.slice(1)) $('method').add(new Option(k,k));
+for (const r of data) r.total=methods.filter(k=>r[k]!==r.v1).length;
+data.sort((a,b)=>b.total-a.total||a.question_id.localeCompare(b.question_id));
+function draw(){
+ const m=$('method').value,f=$('kind').value,q=$('query').value.trim().toLowerCase();
+ const selected=data.filter(r=>{
+ const s=m?state(r,m):r.total?(r.v1?'harm':'rescue'):(r.v1?'yes':'no');
+ return (!f||s===f)&&(r.question_id+' '+r.review_tag).includes(q)});
+ $('head').replaceChildren();$('body').replaceChildren();
+ const row=node($('head'),'tr','');
+ for(const t of ['题号','初审方向','翻转数']) node(row,'th',t);
+ for(const k of methods) node(node(row,'th',''),'span',k);
+ for(const r of selected){
+ const tr=node($('body'),'tr','');for(const t of [r.question_id,r.review_tag||'—',r.total])node(tr,'td',t);
+ for(const k of methods){const s=state(r,k),cell=node(tr,'td',labels[s]);cell.className=s+(m===k?' focus':'');cell.title=r.question_id+' · '+k+' · '+(r[k]?'正确':'错误')}
+ }
+ $('stats').textContent='显示 '+selected.length+' / 100 题';
+}
+for(const k of ['kind','query','method']) $(k).oninput=draw;
+$('reset').onclick=()=>{for(const k of ['kind','query','method'])$(k).value='';draw()};draw()
+</script></html>
