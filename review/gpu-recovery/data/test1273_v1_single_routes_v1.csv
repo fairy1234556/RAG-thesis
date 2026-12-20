@@ -1,0 +1,5 @@
+id,method,prediction,correct,parse_failed,generation_capped,context_truncated
+0000,bridge_only,A,0,1,1,0
+0001,bridge_only,D,1,0,0,0
+0000,target_only,A,0,0,0,0
+0001,target_only,C,0,0,0,0
